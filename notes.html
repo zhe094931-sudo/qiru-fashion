@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计说明，七入 QIRU</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c23a28'/%3E%3Crect y='20' width='32' height='12' fill='%230b0909'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--pad);border-bottom:1px solid}
+  .doc{padding:clamp(48px,9vh,96px) var(--pad);max-width:1280px}
+  .doc h1{font-size:clamp(40px,6vw,84px)}
+  .doc h2{font-size:clamp(30px,3.4vw,48px);margin:clamp(64px,11vh,120px) 0 12px}
+  .doc>p{max-width:38em;font-size:17px;margin-top:14px}
+  .it{display:grid;grid-template-columns:250px 8em minmax(0,1fr);gap:8px 32px;align-items:center;padding:20px 0;border-top:1px solid #cfcaca}
+  .it.law{grid-template-columns:8em minmax(0,1fr)}
+  .it h3{font-size:26px}
+  .it p{max-width:40em}
+  .it small{font-size:14px;color:#6d6666}
+  .it a{text-decoration:underline;text-underline-offset:4px}
+  .box{position:relative;width:250px;height:130px;background:#f1efef;overflow:hidden;display:block}
+  .box b{position:absolute;left:105px;top:45px;width:40px;height:40px;border-radius:50%;background:var(--xun)}
+  .box s{position:absolute;left:105px;top:45px;width:40px;height:40px;border-radius:50%;background:var(--ink);opacity:0}
+  .box em{position:absolute;right:10px;bottom:6px;font:400 14px/1.4 var(--hei);color:#6d6666}
+  .ratio{display:flex;height:170px;margin:32px 0 14px;border:1px solid}
+  .ratio div{padding:14px 12px;font:600 20px/1.3 var(--song);white-space:nowrap}
+  @media(max-width:860px){.it,.it.law{grid-template-columns:minmax(0,1fr)}.box{width:100%}.box b,.box s{left:calc(50% - 20px)}.ratio div{font-size:16px;padding:12px 8px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="index.html" style="min-height:48px" aria-label="回到七入首页"><svg viewBox="0 0 32 32" style="width:32px;height:32px"><path fill="#c23a28" d="M0 0h32v32H0z"/><path fill="#0b0909" d="M0 20h32v12H0z"/></svg></a><a class="btn dark" href="index.html">回到网站</a></div>
+<main class="doc">
+  <h1>设计说明</h1>
+  <p>九条动效原则、一套配色、六条交互定律，各自用在网站的哪里、怎么做的。点灰色方块可以重播演示。</p>
+
+  <h2>动效</h2>
+  <p>全站的速度写成四个变量，放在 style.css 开头：按下 0.12 秒，悬停 0.24 秒，面板 0.48 秒，大画面 1.2 秒。</p>
+  <div id="motion"></div>
+
+  <h2>配色</h2>
+  <div class="ratio"><div style="width:60%;background:#fff">主色 60%<br>白</div><div style="width:30%;background:#0b0909;color:#fff">辅助 30%<br>黑</div><div style="width:10%;background:#c23a28;color:#fff">10%<br>红</div></div>
+  <p>比例是量出来的：从首屏滚到页脚，等距截 48 张图，逐个像素归到白、黑、红三类（灰色按深浅分给白或黑）再取平均。电脑宽度是 59、33、8，手机宽度是 60、30、10。</p>
+  <p>红色平时只给三类东西：品牌字标、主按钮、选中与提醒。大面积用红只留给三个时刻：开场、滚动叙事的第三次染色、预约成功。</p>
+
+  <h2>交互定律</h2>
+  <div id="laws"></div>
+</main>
+<script>
+{
+const ease='cubic-bezier(.76,0,.24,1)', fall='cubic-bezier(.6,0,.9,.4)', T=(x,y,a=1,b=1,r=0)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${a},${b})`;
+const arc=[...Array(21)].map((_,i)=>{const t=i/20;return{transform:T(-90+180*t,34-150*t*(1-t)*1.6)}});
+// 名称, 用在哪, 怎么做, 链接, [红球动画, 时长], [黑球动画, 时长]
+const M=[
+['挤压拉伸','开场的染液、所有按钮。','下落时拉长，落地时压扁，宽高一增一减，看起来体积不变。按钮按下是 scale(1.07, .84)。','index.html',[[{transform:T(0,-70,.7,1.5),easing:fall},{transform:T(0,42,.7,1.5),offset:.5,easing:'ease-out'},{transform:T(0,58,1.9,.4),offset:.62},{transform:T(0,20,.85,1.2),offset:.8},{transform:T(0,44)}],1100]],
+['预备动作','衣服飞进试衣单之前。','先往反方向退 26 像素并压低，再出发，眼睛有时间跟上。','index.html#looks',[[{transform:T(-60,0)},{transform:T(-84,0,.75,1.2),offset:.35,easing:'ease-in'},{transform:T(80,0,1.3,.8),offset:.75},{transform:T(70,0)}],1200]],
+['焦点引导','造型区、预约表单、悬停菜单的遮罩。','指到一件衣服，其余的变淡；表单只有当前一步最亮，漏填会带你回到那一步。','index.html#shops',[[{transform:T(0,0)},{transform:T(0,0,1.7,1.7),offset:.5},{transform:T(0,0,1.7,1.7)}],1200]],
+['跟随动作','图片上的吊牌、菜单里的条目。','吊牌是一个弹簧摆，页面停了它还会晃几下。菜单面板先到，条目晚 0.08 秒跟上。','index.html#looks',[[{transform:T(-70,0),easing:ease},{transform:T(60,0),offset:.5},{transform:T(60,0)}],1500],[[{transform:T(-70,0),opacity:1},{transform:T(-60,0),opacity:1,offset:.15,easing:ease},{transform:T(36,0,.6,.6),opacity:1,offset:.6},{transform:T(4,0,.6,.6),opacity:1,offset:.75},{transform:T(20,0,.6,.6),opacity:1}],1500]],
+['缓入缓出','全站。','不用匀速。进场先快后慢，离场先慢后快，位移两头慢中间快。','index.html#unveil',[[{transform:T(-90,0),easing:ease},{transform:T(90,0)}],1300]],
+['弧线运动','衣服飞进试衣单的路线。','用二次贝塞尔曲线算出 24 个点，衣服一边飞一边转，像被抛出去。','index.html#looks',[arc,1000]],
+['附属动作','试衣单的数字、单选圆点。','衣服落袋是主动作；数字被撞扁弹起、溅出染液，是配角，提醒你数量变了。','index.html#looks',[[{transform:T(-90,0),easing:fall},{transform:T(0,0,.3,.3),offset:.5},{transform:T(0,0,0,0)}],1200],[[{transform:T(0,0),opacity:1},{transform:T(0,0),opacity:1,offset:.5},{transform:T(0,0,1.8,.6),opacity:1,offset:.62},{transform:T(0,0,.8,1.4),opacity:1,offset:.76},{transform:T(0,0),opacity:1}],1200]],
+['动画时长','全站的四档速度。','反馈越直接越快，场面越大越慢。下面红球 0.24 秒，黑球 1.2 秒，走同样的距离。','index.html',[[{transform:T(-90,-28),easing:ease},{transform:T(90,-28)}],240],[[{transform:T(-90,28),opacity:1,easing:ease},{transform:T(90,28),opacity:1}],1200]],
+['夸张反馈','预约成功、填错时的抖动。','一滴染液砸下来，整张表单染红，盖上“约好了”三个大字。只在最重要的时刻用一次。','index.html#shops',[[{transform:T(0,-70,.6,1.6),easing:fall},{transform:T(0,0,.6,1.9),offset:.4},{transform:T(0,0,2.6,.4),offset:.5},{transform:T(0,0,9,9)}],1300]],
+];
+const L=[
+['费茨定律','目标越大越近，点起来越快。','提交按钮与表单同宽、高 72 像素；手机上“预约试衣”固定在屏幕底部，拇指就在旁边。','index.html#shops'],
+['点击热区','看起来小的东西，点起来不能小。','导航文字只有 16 像素，可点范围是整条导航的高度；门店整行都能点，造型整张图都能点。按钮和菜单都不小于 44 像素。','index.html#looks'],
+['希克定律','选项越多，决定越慢。','主导航 4 项，门店 3 家，日期只推荐最近 3 天，表单分 3 步，一次只亮一步。','index.html#shops'],
+['米勒定律','人一次大约能记住 7 件事，上下差 2。','造型 5 件，工序 4 步，菜单每组 2 到 4 项；手机号自动分成 138 0013 8000 这样的三段。','index.html#shops'],
+['雅各布定律','用户希望你的网站和他用惯的一样。','标志在左上角、点它回首页；试衣单带数字放右上角，像购物车；手机菜单在右上角，页脚放导航和说明。','index.html'],
+['波斯特尔定律','收的时候宽松，给的时候严谨。','日期写“周六”“12/26”“十二月二十六日”都认，电话带 +86、空格、全角也认，最后统一成一种格式。碰上休息日会自动顺延并告诉你。','index.html#shops'],
+];
+motion.innerHTML=M.map(([n,w,h,u],i)=>`<div class="it"><button class="box" data-i="${i}" type="button" aria-label="重播：${n}"><s></s><b></b><em>重播</em></button><h3>${n}</h3><p>${h}<br><small>用在：<a href="${u}">${w}</a></small></p></div>`).join('');
+laws.innerHTML=L.map(([n,w,h,u])=>`<div class="it law"><h3>${n}</h3><p>${w}<br>${h} <a href="${u}">去看看</a></p></div>`).join('');
+const play=b=>{const d=M[b.dataset.i];b.getAnimations({subtree:true}).forEach(a=>a.cancel());b.querySelector('b').animate(d[4][0],{duration:d[4][1],fill:'both'});if(d[5])b.querySelector('s').animate(d[5][0],{duration:d[5][1],fill:'both'})};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches){play(e.target);seen.unobserve(e.target)}}),{threshold:.9});
+document.querySelectorAll('.box').forEach(b=>{b.onclick=()=>play(b);seen.observe(b)});
+}
+</script>
+</body>
+</html>

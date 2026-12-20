@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>七入 QIRU</title>
+<meta name="description" content="七入，一家只做黑色的时装屋。布入染缸七次，方得一件黑衣。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c23a28'/%3E%3Crect y='20' width='32' height='12' fill='%230b0909'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/hero.webp">
+<link rel="stylesheet" href="css/style.css">
+<!-- 先标记“脚本可用”。脚本不可用时，所有内容直接显示，不会被藏起来 -->
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- 品牌字标：只画一次，后面用 <use> 重复引用 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="0 0 1072 345">
+    <g fill="currentColor">
+      <path class="l l1" fill-rule="evenodd" d="M140 0C226 0 280 64 280 150S226 300 140 300 0 236 0 150 54 0 140 0ZM140 8C92 8 64 62 64 150S92 292 140 292 216 238 216 150 188 8 140 8Z"/>
+      <path class="l l1" d="M112 262C172 236 186 326 292 312L293 319C204 356 170 296 113 271Z"/>
+      <path class="l l2" d="M322 0H452V7H418V293H452V300H322V293H356V7H322Z"/>
+      <path class="l l3" fill-rule="evenodd" d="M482 0H654C736 0 770 28 770 76 770 118 738 146 684 151 742 160 738 206 742 250 745 284 758 292 784 282L787 288C752 312 682 308 676 250 671 198 678 154 620 154H578V293H612V300H482V293H516V7H482ZM578 7V147H640C684 147 702 124 702 76S684 7 640 7Z"/>
+      <path class="l l4" d="M804 0H934V7H900V204C900 264 922 291 964 291 1010 291 1030 262 1030 204V7H996V0H1072V7H1038V204C1038 272 1006 306 944 306 876 306 838 272 838 204V7H804Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ① 开场动画：布料入染七次，颜色一层层升起 -->
+<div class="intro" id="intro">
+  <b class="drop" aria-hidden="true"></b>
+  <div class="dips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="count" aria-hidden="true"><b>一</b><b>二</b><b>三</b><b>四</b><b>五</b><b>六</b><b>七</b></div>
+  <button id="skip" type="button">跳过</button>
+</div>
+
+<a class="to-main" href="#main">跳到正文</a>
+
+<!-- ② 吸顶导航 + ③ 悬停菜单 -->
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="logo" href="#top" aria-label="七入 QIRU，回到顶部"><svg><use href="#wordmark"/></svg></a>
+
+    <nav class="nav" aria-label="主导航">
+      <ul>
+        <li>
+          <a class="trigger" href="#story" aria-expanded="false" aria-controls="p1">系列</a>
+          <div class="panel" id="p1">
+            <div class="panel-in">
+              <div><h2>二〇二七春夏</h2>
+                <a class="big" href="#story" data-img="images/look-10.webp">第七入</a>
+                <a class="big" href="#looks" data-img="images/look-05.webp">本季造型</a>
+                <a class="big" href="#dye" data-img="images/cloth-01.webp">染坊手记</a></div>
+              <div><h2>按染色次数</h2>
+                <a href="#story" data-img="images/dye-0.webp">素，未染</a>
+                <a href="#story" data-img="images/look-02.webp">纁，三入</a>
+                <a href="#story" data-img="images/dye-5.webp">緅，五入</a>
+                <a href="#story" data-img="images/dye-7.webp">缁，七入</a></div>
+              <figure><img src="images/look-10.webp" alt=""></figure>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a class="trigger" href="#looks" aria-expanded="false" aria-controls="p2">成衣</a>
+          <div class="panel" id="p2">
+            <div class="panel-in">
+              <div><h2>外衣</h2>
+                <a class="big" href="#look-5" data-img="images/look-05.webp">双排扣大衣</a>
+                <a class="big" href="#look-9" data-img="images/look-09.webp">漆面风衣</a>
+                <a class="big" href="#look-7" data-img="images/look-07.webp">格纹长大衣</a></div>
+              <div><h2>上装与裙</h2>
+                <a href="#look-2" data-img="images/look-02.webp">落肩西装</a>
+                <a href="#look-10" data-img="images/look-10.webp">单肩外套</a>
+                <a href="#look-10" data-img="images/look-10.webp">缎面吊带裙</a></div>
+              <figure><img src="images/look-05.webp" alt=""></figure>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a class="trigger" href="#dye" aria-expanded="false" aria-controls="p3">染坊</a>
+          <div class="panel" id="p3">
+            <div class="panel-in">
+              <div><h2>工序</h2>
+                <a class="big" href="#dye" data-img="images/cloth-02.webp">浸染与晾晒</a>
+                <a class="big" href="#dye" data-img="images/cloth-03.webp">茜草与皂斗</a></div>
+              <div><h2>来历</h2>
+                <a href="#words" data-img="images/cloth-01.webp">《考工记》里的黑</a>
+                <a href="#story" data-img="images/dye-5.webp">从素到缁</a></div>
+              <figure><img src="images/cloth-02.webp" alt=""></figure>
+            </div>
+          </div>
+        </li>
+        <li><a class="plain" href="#shops">门店</a></li>
+      </ul>
+    </nav>
+
+    <a class="bag" id="bag" href="#shops" aria-label="试衣单，0 件">试衣单<b class="num" id="num" aria-hidden="true">0</b></a>
+    <a class="book btn" href="#shops">预约试衣</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer">菜单</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<!-- 手机端：抽屉菜单，替代悬停 -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="菜单">
+  <details name="m" open><summary>系列</summary><div>
+    <a href="#story">第七入</a><a href="#looks">本季造型</a><a href="#story">从素到缁</a></div></details>
+  <details name="m"><summary>成衣</summary><div>
+    <a href="#look-5">双排扣大衣</a><a href="#look-9">漆面风衣</a><a href="#look-7">格纹长大衣</a><a href="#look-2">落肩西装</a><a href="#look-10">单肩外套</a></div></details>
+  <details name="m"><summary>染坊</summary><div>
+    <a href="#dye">浸染与晾晒</a><a href="#words">《考工记》里的黑</a></div></details>
+  <a class="solo" href="#shops">门店与预约</a>
+</div>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <h1 aria-label="七入 QIRU"><svg aria-hidden="true"><use href="#wordmark"/></svg></h1>
+    <img class="figure" src="images/hero.webp" width="1800" height="1350" alt="模特身着宽大的黑色外套，衣袖向一侧扬起，只见剪影" fetchpriority="high">
+    <p class="hero-l">七入 QIRU<br>二〇二七春夏</p>
+    <p class="hero-r">我们只做黑色的衣服。<a class="btn dark" href="#story">看一块布怎样变黑</a></p>
+  </section>
+
+  <section class="words" id="words">
+    <p class="classic" data-light>三入为纁，五入为緅，七入为缁。</p>
+    <div class="words-b">
+      <p class="src" data-show>《周礼·考工记》</p>
+      <p data-show>两千多年前的染匠这样记录：布浸三次，得浅红；浸五次，得青紫；浸七次，才成黑。黑不是一种颜料，是一段时间。七入这个名字，就从这里来。</p>
+    </div>
+  </section>
+
+  <!-- ④ 遮罩展开：窄缝随滚动拉开成整屏画面 -->
+  <section class="unveil" id="unveil">
+    <div class="open-pin">
+      <h2>黑，是染了<br class="m">七次的红</h2>
+      <div class="open-mask" id="mask">
+        <img src="images/look-04.webp" width="1800" height="1440" alt="戴墨镜的模特拢起长发，呢料外套敞开">
+        <p aria-hidden="true">黑，是染了<br class="m">七次的红</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 滚动叙事：画面固定，颜色像染液一样漫上来 -->
+  <section class="story" id="story" aria-label="从素到缁">
+    <div class="story-pin">
+      <article class="stage s0">
+        <img src="images/dye-0.webp" alt="模特立于台阶，身着素色长袍" loading="lazy">
+        <div class="t"><h2>素</h2><h3>还没有颜色</h3>
+          <p>坯布先在清水里煮透，去掉浆和油。这时候它最轻，也最容易吃进颜色。</p></div>
+        <div class="ticks" data-n="0"><span>未染</span></div>
+      </article>
+      <article class="stage s3">
+        <img src="images/dye-3.webp" alt="模特背影，长裤与短上衣，只见剪影" loading="lazy">
+        <div class="t"><h2>纁</h2><h3>第三次，见红</h3>
+          <p>茜草根熬出的汁，一次只留下一层薄红。晾干，再浸，再晾。到第三次，红才站得住。</p></div>
+        <div class="ticks" data-n="3"><span>三入</span></div>
+      </article>
+      <article class="stage s5">
+        <img src="images/dye-5.webp" alt="模特双手拢发，身着呢料衬衫外套" loading="lazy">
+        <div class="t"><h2>緅</h2><h3>第五次，转紫</h3>
+          <p>红布入皂斗汁，遇铁而沉。颜色开始往里走，表面看不出，翻过来才知道。</p></div>
+        <div class="ticks" data-n="5"><span>五入</span></div>
+      </article>
+      <article class="stage s7">
+        <img src="images/dye-7.webp" alt="模特低扶墨镜，身披斑点外套，隐入黑色背景" loading="lazy">
+        <div class="t"><h2>缁</h2><h3>第七次，成黑</h3>
+          <p>所有的红都还在，只是不再说话。阳光下看，衣褶最深的地方仍有一点暖。</p></div>
+        <div class="ticks" data-n="7"><span>七入</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ⑤ 滚动渐显 + 图片遮罩 -->
+  <section class="looks" id="looks">
+    <header><h2 data-show>本季造型</h2><p data-show>五件外衣，同一缸黑。<br>喜欢的先放进试衣单，到店一起试。</p></header>
+    <article class="look a" id="look-5" data-name="双排扣大衣" data-src="images/look-05.webp">
+      <div class="frame"><div class="pic" data-wipe><img src="images/look-05.webp" width="1200" height="1800" loading="lazy" alt="黑色双排扣大衣"></div><span class="tag" aria-hidden="true">七入</span></div>
+      <div class="cap" data-show><h3>双排扣大衣</h3><p>羊毛双面呢，七入</p><button class="btn line add" type="button" aria-pressed="false" aria-label="把双排扣大衣放进试衣单">放进试衣单</button></div>
+    </article>
+    <article class="look b" id="look-9" data-name="漆面风衣" data-src="images/look-09.webp">
+      <div class="frame"><div class="pic" data-wipe><img src="images/look-09.webp" width="1200" height="1800" loading="lazy" alt="漆面黑色长风衣，模特走过廊柱"></div><span class="tag" aria-hidden="true">七入</span></div>
+      <div class="cap" data-show><h3>漆面风衣</h3><p>涂层棉，七入</p><button class="btn line add" type="button" aria-pressed="false" aria-label="把漆面风衣放进试衣单">放进试衣单</button></div>
+    </article>
+    <article class="look c" id="look-2" data-name="落肩西装" data-src="images/look-02.webp">
+      <div class="frame"><div class="pic" data-wipe><img src="images/look-02.webp" width="1200" height="1500" loading="lazy" alt="灰色落肩西装搭配黑色长裤"></div><span class="tag" aria-hidden="true">五入</span></div>
+      <div class="cap" data-show><h3>落肩西装</h3><p>精纺羊毛，五入</p><button class="btn line add" type="button" aria-pressed="false" aria-label="把落肩西装放进试衣单">放进试衣单</button></div>
+    </article>
+    <article class="look d" id="look-10" data-name="单肩外套，缎面吊带裙" data-src="images/look-10.webp">
+      <div class="frame"><div class="pic" data-wipe><img src="images/look-10.webp" width="1200" height="1800" loading="lazy" alt="单肩黑外套与缎面吊带裙，折扇遮住半张脸"></div><span class="tag" aria-hidden="true">七入</span></div>
+      <div class="cap" data-show><h3>单肩外套，缎面吊带裙</h3><p>羊毛与真丝，七入</p><button class="btn line add" type="button" aria-pressed="false" aria-label="把单肩外套，缎面吊带裙放进试衣单">放进试衣单</button></div>
+    </article>
+    <article class="look e" id="look-7" data-name="格纹长大衣" data-src="images/look-07.webp">
+      <div class="frame"><div class="pic" data-wipe><img src="images/look-07.webp" width="1200" height="1499" loading="lazy" alt="格纹长大衣，模特倚着水泥圆柱"></div><span class="tag" aria-hidden="true">三入</span></div>
+      <div class="cap" data-show><h3>格纹长大衣</h3><p>粗花呢，纱线先染三入</p><button class="btn line add" type="button" aria-pressed="false" aria-label="把格纹长大衣放进试衣单">放进试衣单</button></div>
+    </article>
+  </section>
+
+  <section class="dye" id="dye">
+    <div class="dye-pic" data-wipe><img src="images/cloth-01.webp" width="1800" height="2700" loading="lazy" alt="黑色绸缎的褶皱，边缘泛着冷光"></div>
+    <div class="dye-t">
+      <h2 data-show>一件黑衣，<br>二十一天</h2>
+      <dl>
+        <div data-show><dt>浸</dt><dd>每次半个时辰，布在缸中不停翻动，颜色才匀。</dd></div>
+        <div data-show><dt>晾</dt><dd>挂在背阴处两日。急晒会让红浮在表面。</dd></div>
+        <div data-show><dt>媒</dt><dd>第五次起加入皂斗与铁浆，红遇铁，渐渐沉下去。</dd></div>
+        <div data-show><dt>洗</dt><dd>最后在流水里漂到水清，留下的才是布自己的颜色。</dd></div>
+      </dl>
+    </div>
+    <div class="dye-red" data-wipe><img src="images/cloth-03.webp" width="1400" height="933" loading="lazy" alt="深红色绸缎的褶皱"></div>
+  </section>
+
+  <section class="shops" id="shops">
+    <h2 data-show>来店里摸一摸布</h2>
+    <p class="shops-p" data-show>每次只接待一位客人，约一小时。填三项就好。</p>
+
+    <form class="form" id="form" novalidate>
+      <fieldset class="step now">
+        <legend>哪家店</legend>
+        <div class="rows">
+          <label class="row"><input type="radio" name="shop" value="上海" data-closed="1"><b>上海</b><span>梧桐里 7 号，一层</span><span>周二至周日 11:00 至 19:00</span><i></i></label>
+          <label class="row"><input type="radio" name="shop" value="杭州" data-closed="1,2"><b>杭州</b><span>染坊弄 21 号，临河</span><span>周三至周日 10:00 至 18:00</span><i></i></label>
+          <label class="row"><input type="radio" name="shop" value="成都" data-closed="1"><b>成都</b><span>青瓦巷 3 号，后院</span><span>周二至周日 12:00 至 20:00</span><i></i></label>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>哪一天</legend>
+        <div>
+          <div class="chips" id="chips"></div>
+          <label class="field" for="day">或者自己写<input id="day" type="text" autocomplete="off" placeholder="周六、12月26日、12/26 都可以" aria-describedby="day-tip"></label>
+          <p class="tip" id="day-tip" aria-live="polite"></p>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>怎么找你</legend>
+        <div>
+          <div class="two">
+            <label class="field" for="who">称呼，可不填<input id="who" type="text" autocomplete="name"></label>
+            <label class="field" for="tel">手机号<input id="tel" type="tel" autocomplete="tel" aria-describedby="tel-tip"></label>
+          </div>
+          <p class="tip" id="tel-tip" aria-live="polite"></p>
+          <div class="picked" id="picked"></div>
+          <button class="btn send" type="submit">预约试衣</button>
+          <p class="fine">这是示例网站，填写的内容只留在你的浏览器里，不会发送。</p>
+        </div>
+      </fieldset>
+      <div class="done" id="done" role="status">
+        <div class="done-in"><h3 tabindex="-1">约好了</h3><p id="sum"></p><button class="btn white" id="again" type="button">改一改</button></div>
+      </div>
+      <b class="drop2" id="drop2" aria-hidden="true"></b>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <p>七入时装屋<br>只做黑色的衣服</p>
+    <nav aria-label="页脚导航"><a href="#story">系列</a><a href="#looks">成衣</a><a href="#dye">染坊</a><a href="#shops">门店</a><a href="notes.html">设计说明</a></nav>
+    <p class="note">七入为虚构品牌，门店为示例。<br>摄影来自 <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>，部分画面经调色处理。</p>
+  </div>
+  <svg class="foot-mark" aria-hidden="true"><use href="#wordmark"/></svg>
+</footer>
+
+<!-- 手机端底部操作条：放在拇指最容易够到的位置 -->
+<div class="dock" id="dock"><a class="btn line" href="#shops">试衣单 <b class="num" id="num2">0</b></a><a class="btn" href="#shops">预约试衣</a></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
